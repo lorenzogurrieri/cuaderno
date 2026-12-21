@@ -2,6 +2,36 @@
    Ofrece a la página la misma interfaz que usa dentro de Claude: claude.use('db' | 'user' | 'sample' | 'downloads'). */
 (function(){
   const C = window.CUADERNO_CONFIG || {};
+  // Modo demostración (?demo): datos ficticios en memoria, sin cuenta, sin tocar Supabase ni los datos guardados en este navegador.
+  if(/[?&]demo(?:[=&]|$)/.test(location.search)){
+    window.__cuentaWeb = true; window.__demo = true;
+    const LS = window.localStorage, SS = window.sessionStorage, P = Storage.prototype, og = P.getItem, os = P.setItem, orm = P.removeItem;
+    P.getItem = function(k){ return this===LS ? og.call(SS,'demo:'+k) : og.call(this,k); };
+    P.setItem = function(k,v){ return this===LS ? os.call(SS,'demo:'+k,v) : os.call(this,k,v); };
+    P.removeItem = function(k){ return this===LS ? orm.call(SS,'demo:'+k) : orm.call(this,k); };
+    const KEY = 'demo:docs', docs = new Map();
+    const guardar = () => { try{ os.call(SS, KEY, JSON.stringify(Object.fromEntries(docs))); }catch(e){} };
+    const listo = (async () => {
+      let o = null; try{ o = JSON.parse(og.call(SS, KEY) || 'null'); }catch(e){}
+      if(!o){ try{ o = await (await fetch('demo.json?v=' + Date.now())).json(); }catch(e){ o = {}; } }
+      for(const [k,v] of Object.entries(o)) docs.set(k, v);
+    })();
+    const db = { collection(){ return {
+      get: async () => ({docs: [...docs].map(([id,d]) => ({id, data: () => JSON.parse(JSON.stringify(d))}))}),
+      doc: id => ({ set: async b => { docs.set(id, JSON.parse(JSON.stringify(b))); guardar(); }, delete: async () => { docs.delete(id); guardar(); } })
+    }; } };
+    const user = { id: async () => 'demo', isOwner: () => true, canEdit: () => true };
+    const downloads = { save: async ({filename, data}) => { const url = URL.createObjectURL(data), a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); } };
+    window.__demoDocs = docs;
+    window.claude = { use: async n => { await listo; return ({db, user, downloads})[n] || null; } };
+    window.cuadernoSalir = async () => { try{ Object.keys(SS).filter(k => k.startsWith('demo:')).forEach(k => orm.call(SS,k)); }catch(e){} location.href = location.pathname; };
+    const aviso = () => { const d = document.createElement('div'); d.id = 'demoAviso'; d.setAttribute('role','note');
+      d.style.cssText = 'position:sticky;top:0;z-index:50;background:#F6E7C8;color:#3b2f1a;font:14px/1.4 system-ui,sans-serif;padding:8px 16px;text-align:center;border-bottom:1px solid #e2cfa6';
+      d.innerHTML = '<b>Cuenta de demostración.</b> Sala, alumnos e informes son ficticios. Podés tocar todo: los cambios no se guardan y se borran al cerrar la pestaña. En la demo la IA está desactivada.';
+      document.body.prepend(d); };
+    document.body ? aviso() : document.addEventListener('DOMContentLoaded', aviso, {once:true});
+    return;
+  }
   const configurado = C.supabaseUrl && !/TU-PROYECTO/.test(C.supabaseUrl) && C.supabaseAnonKey && !/TU-ANON/.test(C.supabaseAnonKey);
   if(!configurado || !window.supabase){ console.warn('Cuaderno de Sala: falta completar config.js'); return; }
   window.__cuentaWeb = true;
