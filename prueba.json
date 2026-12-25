@@ -1,0 +1,356 @@
+{
+ "v2s-sprueba": {
+  "id": "sprueba",
+  "nombre": "Sala de prueba",
+  "edad": 5,
+  "etapa": 1,
+  "ciclo": 2026,
+  "rol": "sala",
+  "esp": null,
+  "notas": [
+   {
+    "id": "np1",
+    "al": "p3",
+    "a": "len",
+    "t": "le hizo la adivinanza a la sala de 4!! hablo fuerte y no queria terminar",
+    "f": "2026-05-12",
+    "e": "1",
+    "ts": 1798200000001,
+    "act": ""
+   },
+   {
+    "id": "np2",
+    "al": "p3",
+    "a": "len",
+    "t": "hoy trajo un libro de su casa, de ballenas. lo mostro a dos amigos",
+    "f": "2026-05-20",
+    "e": "1",
+    "ts": 1798200000002,
+    "act": ""
+   },
+   {
+    "id": "np3",
+    "al": "p2",
+    "a": "mat",
+    "t": "Con la recta numérica en la mesa se animó a seguir jugando.",
+    "f": "2026-05-14",
+    "e": "1",
+    "ts": 1798200000003,
+    "act": ""
+   },
+   {
+    "id": "np4",
+    "al": "p3",
+    "a": "",
+    "t": "lloró al entrar, después se le pasó",
+    "f": "2026-05-06",
+    "e": "1",
+    "ts": 1798200000004,
+    "act": ""
+   },
+   {
+    "id": "np5",
+    "al": "p2",
+    "a": "mat",
+    "t": "Contó hasta 30 solo, sin saltear ninguno.",
+    "f": "2026-09-15",
+    "e": "2",
+    "ts": 1798200000005,
+    "act": ""
+   }
+  ],
+  "sem": {},
+  "cal": [],
+  "horas": [
+   {
+    "id": "h8tdfnzm",
+    "h": "8:00"
+   },
+   {
+    "id": "hhmxg0ta",
+    "h": "8:30"
+   },
+   {
+    "id": "hi9ukhw9",
+    "h": "9:00"
+   },
+   {
+    "id": "hdg3ixsi",
+    "h": "9:30"
+   },
+   {
+    "id": "hd7sz7lh",
+    "h": "10:00"
+   },
+   {
+    "id": "hecxzyzv",
+    "h": "10:30"
+   },
+   {
+    "id": "hl84hkob",
+    "h": "11:00"
+   },
+   {
+    "id": "hqt83noi",
+    "h": "11:30"
+   }
+  ],
+  "alumnos": [
+   {
+    "id": "p1",
+    "nombre": "Emilia",
+    "g": "f"
+   },
+   {
+    "id": "p2",
+    "nombre": "Tobías",
+    "g": "m"
+   },
+   {
+    "id": "p3",
+    "nombre": "Benjamín",
+    "g": "m"
+   },
+   {
+    "id": "p4",
+    "nombre": "Olivia",
+    "g": "f"
+   },
+   {
+    "id": "p5",
+    "nombre": "Lucía",
+    "g": "f"
+   }
+  ],
+  "sel": {
+   "1": {
+    "len": [
+     {
+      "id": "c22",
+      "tema": "",
+      "ps": [],
+      "act": ""
+     },
+     {
+      "id": "c39",
+      "tema": "Un libro para la biblioteca",
+      "ps": [
+       "Un libro para la biblioteca"
+      ],
+      "act": "al escribir entre todos los cuentos del libro"
+     },
+     {
+      "id": "c41",
+      "tema": "",
+      "ps": [],
+      "act": ""
+     },
+     {
+      "id": "c319",
+      "tema": "",
+      "ps": [],
+      "act": ""
+     },
+     {
+      "id": "c20",
+      "tema": "Palabras que juegan",
+      "ps": [
+       "Palabras que juegan"
+      ],
+      "act": "en los juegos de adivinanzas y rimas"
+     },
+     {
+      "id": "c48",
+      "tema": "",
+      "ps": [],
+      "act": ""
+     },
+     {
+      "id": "c29",
+      "tema": "",
+      "ps": [],
+      "act": ""
+     }
+    ],
+    "mat": [
+     {
+      "id": "c58",
+      "tema": "",
+      "ps": [],
+      "act": ""
+     },
+     {
+      "id": "c60",
+      "tema": "El almacén de la sala",
+      "ps": [
+       "El almacén de la sala"
+      ],
+      "act": "al jugar a comprar y vender latas"
+     },
+     {
+      "id": "c72",
+      "tema": "",
+      "ps": [],
+      "act": ""
+     },
+     {
+      "id": "c61",
+      "tema": "",
+      "ps": [],
+      "act": ""
+     }
+    ]
+   },
+   "2": {}
+  },
+  "ev": {
+   "1": {
+    "c22": {
+     "p1": {
+      "n": "afi",
+      "obs": "Escucha el cuento entero. Dijo que el lobo no era malo, que tenía hambre, y lo discutió con los compañeros."
+     },
+     "p2": {
+      "n": "aco",
+      "obs": "Si el cuento es largo se levanta. Sentado al lado mío escucha y contesta si le pregunto a él."
+     },
+     "p5": {
+      "n": "afi",
+      "obs": "Recomienda cuentos a los demás y explica por qué le gustaron."
+     }
+    },
+    "c39": {
+     "p1": {
+      "n": "ava",
+      "obs": "Propone finales. Se dio cuenta de que «entonces» se repetía mucho. Le cuesta aceptar que se elija la idea de otro."
+     },
+     "p5": {
+      "n": "ini",
+      "obs": "Mira lo que escribimos en el pizarrón pero no propone. Dice «escribilo vos»."
+     }
+    },
+    "c41": {
+     "p1": {
+      "n": "apl",
+      "obs": "Escribe su nombre sin el cartel. También el de Juana y el de su hermano en dibujos que les regala."
+     },
+     "p2": {
+      "n": "con",
+      "obs": "Copia su nombre del cartel. Las primeras tres letras las hace sin mirar."
+     },
+     "p3": {
+      "n": "con",
+      "obs": "no quiere escribir dice q no sabe. si le digo como te salga pone letras de su nombre"
+     },
+     "p4": {
+      "n": "ava",
+      "obs": "Escribe su nombre."
+     },
+     "p5": {
+      "n": "con",
+      "obs": "Escribe su nombre mirando el cartel, se saltea alguna letra. Se enoja y borra."
+     }
+    },
+    "c319": {
+     "p1": {
+      "n": "aut",
+      "obs": "Espera su turno. Si el tema le gusta mucho interrumpe, y se disculpa sola."
+     },
+     "p2": {
+      "n": "aco",
+      "obs": "Pide las cosas señalando. Si le pregunto qué necesita, lo dice."
+     },
+     "p3": {
+      "n": "con",
+      "obs": "grupo chico habla un monton!! en la ronda casi nada. dinosaurios = se larga"
+     },
+     "p5": {
+      "n": "aut",
+      "obs": "Saluda, pide por favor, organiza el juego hablando con los demás."
+     }
+    },
+    "c20": {
+     "p3": {
+      "n": "afi",
+      "obs": "sabe todas las adivinanzas. INVENTÓ una del tiranosaurio"
+     },
+     "p2": {
+      "n": "ini",
+      "obs": "Repite el final de las rimas cuando las decimos todos juntos."
+     }
+    },
+    "c48": {
+     "p3": {
+      "n": "ava",
+      "obs": "elige libros de animales, busca en las fotos, me pide q le lea"
+     }
+    },
+    "c29": {
+     "p3": {
+      "n": "aco",
+      "obs": "su nombre y el de Belén los reconoce xq empiezan igual. otras palabras: le marco la primera letra"
+     }
+    },
+    "c58": {
+     "p2": {
+      "n": "aco",
+      "obs": "Cuenta hasta 12 y después saltea. Si empiezo yo, sigue."
+     },
+     "p1": {
+      "n": "afi",
+      "obs": "Cuenta hasta 40 y pasa bien las decenas."
+     }
+    },
+    "c60": {
+     "p2": {
+      "n": "con",
+      "obs": "Al agregar latas vuelve a contar todo desde el 1. Con 3 o 4 se da cuenta solo. Si se equivoca, se frustra y deja."
+     },
+     "p1": {
+      "n": "afi",
+      "obs": "Agrega y saca sin contar todo de nuevo."
+     }
+    },
+    "c72": {
+     "p2": {
+      "n": "ava",
+      "obs": "Le encantan los bloques. Encontró que dos cubos hacían el largo del bloque grande."
+     }
+    },
+    "c61": {
+     "p4": {
+      "n": "ava",
+      "obs": "Midió la mesa con las manos."
+     }
+    }
+   },
+   "2": {}
+  },
+  "saludo": {
+   "1": "",
+   "2": ""
+  },
+  "rev": {
+   "1": {},
+   "2": {}
+  },
+  "resumenes": {
+   "Palabras que juegan": "Secuencia de juego con el lenguaje: adivinanzas, rimas y trabalenguas compartidos en la ronda.",
+   "El almacén de la sala": "Armamos un almacén en la sala: carteles de precios y juego de compra y venta con latas y billetes de juguete."
+  },
+  "proyectos": []
+ },
+ "v2t-sprueba": {
+  "txt": {
+   "1": {},
+   "2": {}
+  }
+ },
+ "v2prefs": {
+  "tema": "arena",
+  "letra": "normal",
+  "nombre": "Camila",
+  "efem": false,
+  "memoria": []
+ }
+}
