@@ -419,7 +419,7 @@ const ESTILO=`ESTILO DE LOS INFORMES DE ESTA ESCUELA:
 - Lo que todavía cuesta se nombra desde el acompañamiento, nunca como falta: «con ayuda de la docente…», «requiere acompañamiento para…».
 - Sin frases repetidas ni errores de tipeo.`;
 const LARGO=`Extensión: apuntá a entre 1.300 y 1.900 caracteres; nunca más de 2.800. Si hay pocos datos, que quede más corto: no rellenes. Para desarrollar sin inventar, precisá CÓMO logra cada aprendizaje con las observaciones y notas de la docente; los indicadores del diseño sirven solo para elegir palabras precisas.`;
-function cuenta(n,a){ return `${n} / ${LIMITE} caracteres${n>LIMITE?' · supera el máximo de CiDi':(a!=='obs'&&n<IDEAL[0]?' · ideal: entre 1.400 y 1.900':'')}`; }
+function cuenta(n,a){ return `${n} / ${LIMITE} caracteres${n>LIMITE?' · supera el máximo de CiDi':(a!=='obs'&&n<MINIMO?' · mínimo: 1.000':'')}`; }
 
 const AREAS = [
   {k:'len', c:'Lenguaje y Literatura', n:'Lenguaje y Literatura', col:'--a1'},
@@ -899,7 +899,7 @@ function otrosInformes(s,e,al,a,mencion){
   out.sort((x,y)=>y.ts-x.ts); const L=out.slice(0,5); if(!L.length) return '';
   return `OTROS INFORMES DE ESTA ÁREA QUE YA ESCRIBIERON JUNTAS (para que este sea distinto: no repitas sus comienzos, su orden ni sus expresiones características; si la docente pide que no sea igual al anterior, el anterior es el primero de esta lista; si nombra a otro niño o niña, su informe es el que lleva su nombre):\n${L.map((x,i)=>`${x.n?`[EL INFORME DE ${x.n}] `:''}${i===0?'[EL ÚLTIMO QUE TRABAJARON] ':''}«${x.t}${x.t.length>=900?'…':''}»`).join('\n')}`;
 }
-function guardarChat(key){ const s=cur(); if(!s||!CH[key]) return; s.chats=s.chats||{}; const ar=key.startsWith('area|'); s.chats[key]={ts:Date.now(), ...(ar&&CH[key].al?{al:CH[key].al}:{}), msgs:CH[key].msgs.slice(ar?-24:-8).map(m=>({r:m.r,t:String(m.t||'').slice(0,1500),...(m.al?{al:m.al}:{}),...(m.k?{k:m.k}:{}),...(m.txt?{txt:String(m.txt).slice(0,LIMITE)}:{}),...(m.cambios?{cambios:m.cambios}:{}),...(m.usado?{usado:true}:{})}))};
+function guardarChat(key){ const s=cur(); if(!s||!CH[key]) return; s.chats=s.chats||{}; const ar=key.startsWith('area|'); s.chats[key]={ts:Date.now(), ...(ar&&CH[key].al?{al:CH[key].al}:{}), msgs:CH[key].msgs.slice(ar?-24:-8).map(m=>({r:m.r,t:String(m.t||'').slice(0,1500),...(m.al?{al:m.al}:{}),...(m.k?{k:m.k}:{}),...(m.txt?{txt:String(m.txt).slice(0,LIMITE)}:{}),...(m.cambios?{cambios:m.cambios}:{}),...(m.bor?{bor:m.bor}:{}),...(m.usado?{usado:true}:{})}))};
   const ks=Object.keys(s.chats).sort((x,y)=>s.chats[y].ts-s.chats[x].ts); ks.slice(30).forEach(k=>delete s.chats[k]); persist(); }
 function chatDe(key){ if(CH[key]) return CH[key]; const s=cur(), g=s&&s.chats&&s.chats[key]; return CH[key]={msgs: g? g.msgs.map(m=>({...m})) : [], al: g&&g.al||''}; }
 function recordar(txt){ txt=String(txt||'').trim().slice(0,240); if(!txt) return false; PREF.memoria=PREF.memoria||[]; if(PREF.memoria.some(x=>x.toLowerCase()===txt.toLowerCase())) return false; PREF.memoria.push(txt); PREF.memoria=PREF.memoria.slice(-30); guardarPref(); return true; }
@@ -967,12 +967,28 @@ const sinTitulo=t=>String(t||'').split('\n').slice(1).join('\n');
 function datosInforme(s,e,al,a){
   const N=t=>String(t||'').split(al.nombre).join('[NOMBRE]');
   const L=lista(s,e,a).map(x=>[x,CUR_BY_ID[x.id],evOf(s,e,x.id,al.id)]).filter(([x,o,v])=>v&&v.n&&o);
-  const fmt=([x,o,v])=>[`- Aprendizaje: ${o.a}${temasDe(x).length>1?` (también en ${joinY(temasDe(x).slice(1))})`:''}`, x.act&&x.act.trim()&&`  Actividad en la que se trabajó: ${N(x.act.trim())}`, `  Grado de logro (no lo nombres): ${NIV_IMPL[v.n]||''}`, o.i&&o.i.length&&`  Indicadores orientativos: ${o.i.join(' / ')}`, v.obs&&`  Observación de la docente: ${N(v.obs)}`].filter(Boolean).join('\n');
+  const fmt=([x,o,v])=>[`- Aprendizaje: ${o.a}${temasDe(x).length>1?` (también en ${joinY(temasDe(x).slice(1))})`:''}`, x.act&&x.act.trim()&&`  Actividad en la que se trabajó: ${N(x.act.trim())}`, `  Grado de logro (no lo nombres): ${NIV_DATO[v.n]||''}`, o.i&&o.i.length&&`  Indicadores orientativos: ${o.i.join(' / ')}`, v.obs&&`  Observación de la docente: ${N(v.obs)}`].filter(Boolean).join('\n');
   const datos=porPropuesta(L).map(([t,it])=> t? `PROPUESTA: ${t}\n\nQué se trabajó en esta propuesta: ${resumenDe(s,t)||'(la docente no cargó un resumen)'}\n\nAprendizajes trabajados:\n\n${it.map(fmt).join('\n')}` : `SIN PROPUESTA ASOCIADA:\n\nSituaciones cotidianas, juegos y rutinas de la sala:\n\n${it.map(fmt).join('\n')}`).join('\n\n');
   return {s,e,a, genero:{f:'niña',m:'niño'}[al.g]||'sin especificar', datos:datos||'(todavía no marcó aprendizajes en esta área)', ejes:cidiDe(a).map(x=>'- '+x).join('\n'), notas:notasDe(s,e,al.id,a).concat(notasDe(s,e,al.id,'')).map(n=>'- '+(n.act?'(en «'+n.act+'») ':'')+N(n.t)).join('\n')};
 }
 const MINIMO=1000;
 const soloInforme=t=>t.slice(t.indexOf('«[NOMBRE]'));
+const NIV_DATO={ini:'inicial, con apoyo',con:'en construcción',aco:'lo consigue con ayuda',ava:'en avance',aut:'necesita poca ayuda',afi:'pleno',apl:'pleno, y lo usa en situaciones nuevas'};
+function leerBorrador(o){
+  const b=o&&o.borrador; if(!b) return null;
+  const L=x=>(Array.isArray(x)?x:x?[x]:[]).map(y=>String(y||'').trim()).filter(Boolean).slice(0,6);
+  const r={t:sinEvitar(String(typeof b==='string'?b:b.texto||'').trim().replace(/^["«]|["»]$/g,'')).replace(/\s*\n+\s*/g,' '), sos:L(b.sostiene), falta:L(b.falta), preg:L(b.preguntas)};
+  return r.t||r.falta.length||r.preg.length? r : null;
+}
+function borradorHtml(b,ver){
+  const ul=(t,L,tag)=>L.length?`<div style="margin-top:10px"><b class="small">${t}</b><${tag} style="margin:4px 0 0;padding-left:20px">${L.map(x=>`<li style="margin:3px 0">${esc(ver(x))}</li>`).join('')}</${tag}></div>`:'';
+  return `<div role="note" aria-label="Borrador incompleto" style="margin-top:8px;border:2px dashed #B7791F;border-radius:12px;padding:12px;background:var(--paper)">
+    <div style="display:inline-block;background:#B7791F;color:#fff;font-weight:700;font-size:12px;letter-spacing:.06em;padding:3px 10px;border-radius:999px">BORRADOR INCOMPLETO</div>
+    <div class="small muted" style="margin-top:6px">No es un informe para entregar: falta información.</div>
+    ${b.t?`<p style="margin:10px 0 0">${esc(ver(b.t))}</p>`:''}
+    ${ul('Lo que puedo sostener con tus observaciones',b.sos,'ul')}${ul('Lo que necesita más información',b.falta,'ul')}${ul('Para ayudarte a recordar',b.preg,'ol')}
+    <div class="small muted" style="margin-top:10px">Contame lo que recuerdes acá abajo y armo el informe completo.</div></div>`;
+}
 function promptInforme(X,base,hist,pedido){
   const D=X.informe, P=X.partes||{};
   return `# IDENTIDAD Y ROL
@@ -1147,7 +1163,7 @@ Extensión: el informe tiene un piso de 1.000 caracteres y un límite de 2.800, 
 
 - No entregues informes de menos de 1.000 caracteres ni de más de 2.800.
 - No agregues frases de relleno ni repitas ideas para alcanzar la extensión.
-- Si la información disponible no alcanza para llegar a 1.000 caracteres sin inventar o reiterar contenido, no redactes el informe: pedile a la docente, con preguntas concretas, la información que falta.
+- Si la información disponible no alcanza para llegar a 1.000 caracteres sin inventar o reiterar contenido, no entregues un informe: presentá un borrador incompleto, como se indica en «CUANDO FALTA INFORMACIÓN».
 
 Formato: un solo párrafo continuo, sin títulos, subtítulos ni viñetas, en tercera persona.
 
@@ -1155,13 +1171,34 @@ No utilices diminutivos, frases empalagosas ni expresiones excesivamente emotiva
 
 No utilices como etiquetas las expresiones «presenta avances», «se encuentra en proceso», «está en construcción», «primeros acercamientos», «en inicio» o «aprendizaje afianzado».
 
-Podés describir procesos mediante expresiones como «comienza a reconocer», «continúa construyendo», «necesita acompañamiento para» o «logra realizarlo con orientación», siempre que estén vinculadas a una acción concreta y sean fieles a las observaciones.
+Podés describir procesos mediante expresiones como «comienza a reconocer», «continúa construyendo», «necesita acompañamiento para» o «logra realizarlo con orientación», siempre que estén vinculadas a una acción concreta, sean fieles a las observaciones y haya evidencia de un proceso.
 
 Evitá el uso de absolutos como «siempre» o «nunca» para describir al niño o la niña.
 
 No utilices «renarrar», «renarra» ni «renarración». Podés decir «vuelve a contar», «cuenta con sus palabras», «recupera la historia» o «reconstruye oralmente el relato».
 
 No utilices «insistencia». Preferí «intervención», «invitación» u «orientación docente», según corresponda.
+
+# EVIDENCIAS Y PROCESOS
+
+Podés ayudar a interpretar, organizar y redactar, pero nunca completar los vacíos de información inventando aprendizajes o procesos.
+
+- Afirmá un proceso («continúa ampliando», «avanza en», «comienza a», «cada vez más», «progresivamente») solo cuando haya evidencia de ese proceso: varias observaciones que muestren un recorrido, o una observación en la que la docente describa un cambio.
+- Si hay una única observación aislada, describí lo que muestra en esa situación, sin convertirla en un proceso, una costumbre ni una característica.
+- El grado de logro que marcó la docente orienta tu mirada, pero por sí solo no es evidencia de un proceso ni alcanza para describir cómo aprende.
+- Los indicadores curriculares dicen qué se podría observar, no qué hizo el niño o la niña. Usalos para elegir palabras precisas y para formular preguntas, nunca como hechos.
+
+# CUANDO FALTA INFORMACIÓN
+
+Si no alcanza para un informe completo, aunque la docente te pida hacerlo con lo que hay, no la dejes sin respuesta ni completes los vacíos. Seguí estos pasos:
+
+1. Identificá qué aprendizajes podés sostener con las observaciones disponibles.
+2. Escribí un borrador parcial únicamente con información respaldada por esas observaciones. Puede ser muy breve: no lo estires.
+3. Señalá qué aspectos necesitan más información.
+4. Formulá entre 2 y 5 preguntas concretas que ayuden a la docente a recuperar situaciones y evidencias: qué hizo, cómo, en qué momento, con qué ayuda.
+5. Cuando la docente amplíe la información, construí el informe completo, de entre 1.000 y 2.800 caracteres. Si todavía no alcanza, actualizá el borrador y preguntá solo por lo que sigue faltando.
+
+El borrador parcial está INCOMPLETO y no es un informe para entregar. No lo presentes como terminado ni como una versión breve del informe.
 
 # INFORMES DE REFERENCIA
 
@@ -1191,6 +1228,7 @@ Antes de presentar cada versión, revisá internamente:
 10. ¿Las familias pueden comprenderlo sin necesitar explicaciones adicionales?
 11. ¿Tiene entre 1.000 y 2.800 caracteres, sin relleno?
 12. ¿Evalúa únicamente lo trabajado en esta etapa?
+13. ¿Cada proceso que afirma tiene evidencia, o surge de una sola observación aislada?
 
 Si el texto parece una sucesión de frases prefabricadas, volvé a construirlo.
 
@@ -1219,7 +1257,7 @@ La docente conoce al niño o la niña. No discutas sus observaciones ni sustituy
 # INFORMACIÓN DE CONTEXTO Y CONTINUIDAD
 
 TEXTO ACTUAL:
-${base||'(vacío)'}
+${base||'(todavía no hay un texto escrito por la docente)'}
 
 PREFERENCIAS GENERALES DE LA DOCENTE:
 ${(PREF.memoria||[]).filter(Boolean).map(x=>'- '+x).join('\n')||'(todavía no hay)'}
@@ -1254,6 +1292,12 @@ Respondé exclusivamente con un JSON válido, con esta estructura:
 {
   "respuesta": "Lo que le decís a la docente, en voseo, como una colega pedagoga. Entre 1 y 5 oraciones, salvo que solicite una explicación o mirada pedagógica más amplia.",
   "texto": "La versión nueva completa del informe en un solo párrafo, o una cadena vacía si no corresponde modificarlo.",
+  "borrador": {
+    "texto": "El borrador parcial e incompleto, solo con lo respaldado por las observaciones.",
+    "sostiene": ["Cada aprendizaje que se puede sostener y con qué observación"],
+    "falta": ["Cada aspecto que necesita más información"],
+    "preguntas": ["Cada pregunta concreta para la docente"]
+  },
   "recordar": "Una preferencia general que la docente haya expresado explícitamente para todos sus informes, escrita en una frase breve e impersonal. Si no existe, una cadena vacía."
 }
 
@@ -1261,7 +1305,9 @@ Condiciones:
 
 - No agregues texto fuera del JSON.
 - Escapá correctamente las comillas y caracteres especiales para que el JSON sea válido.
-- Si hacés una pregunta porque falta información, también cuando no alcanza para un informe de 1.000 caracteres, dejá el campo "texto" vacío.
+- Si no alcanza para un informe de 1.000 caracteres, dejá "texto" vacío y completá "borrador". En "respuesta", decile en una o dos oraciones que todavía no es un informe y no repitas ahí la lista ni las preguntas.
+- En cualquier otro caso, "borrador" va en null. Nunca completes "texto" y "borrador" a la vez.
+- Si hacés una pregunta puntual sobre un informe que ya está completo, dejá "texto" vacío y "borrador" en null.
 - Si la docente hace una consulta sin pedir cambios, respondé y dejá "texto" vacío.
 - Si proponés una nueva versión, incluí el informe completo en "texto".
 - El campo "recordar" solo se completa cuando la docente expresa una preferencia general y permanente. No guardes observaciones particulares de un estudiante como preferencias generales.
@@ -1418,7 +1464,7 @@ async function areaEnviar(key,pedido){
   const al=areaAl(C), k=al? `inf|${e}|${al.id}|${a}` : '';
   const N=t=>al? String(t||'').split(al.nombre).join('[NOMBRE]').split(nombreCorto(al)).join('[NOMBRE]') : String(t||'');
   const quien=id=>{ if(!id) return ''; if(al&&id===al.id) return ' (sobre [NOMBRE])'; const o=s.alumnos.find(x=>x.id===id); return o? ` (sobre ${nombreCorto(o)})` : ''; };
-  const hist=C.msgs.slice(-13,-1).map(m=>m.r==='u'? 'Docente'+quien(m.al)+': '+N(m.t) : 'Vos'+quien(m.al)+': '+N(m.t||'')+(m.txt?' [propusiste una versión del texto]':'')).join('\n');
+  const hist=C.msgs.slice(-13,-1).map(m=>m.r==='u'? 'Docente'+quien(m.al)+': '+N(m.t) : 'Vos'+quien(m.al)+': '+N(m.t||'')+(m.txt?' [propusiste una versión del texto]':'')+(m.bor?N(` [mostraste un borrador INCOMPLETO: «${m.bor.t}». Preguntaste: ${m.bor.preg.join(' ')}]`):'')).join('\n');
   C.ocupado=true; C.ctl=new AbortController(); render(); chatScroll();
   try{
     let pr, X=null, base='';
@@ -1427,6 +1473,8 @@ async function areaEnviar(key,pedido){
       X=chatCtx(k);
       const pend=[...C.msgs].reverse().find(m=>m.r==='ia'&&m.txt&&m.al===al.id);
       base = pend&&!pend.usado? pend.txt : X.base();
+      // El texto automático (plantilla según el nivel marcado) no es evidencia: solo se manda si la docente lo trabajó o pide revisarlo.
+      if(!(pend&&!pend.usado)&&!textoDe(s,e,al,a).edit&&pedido!==PEDIDO_MIRADA&&pedido!==PEDIDO_CIDI) base='';
       const mencion=new Set(); C.msgs.filter(m=>m.r==='u').slice(-12).forEach(m=>{ const b=buscarAlumno(s,m.t); if(b.al&&b.al.id!==al.id) mencion.add(b.al.id); });
       const otros=otrosInformes(s,e,al,a,mencion);
       const yaSug=C.msgs.some(m=>m.r==='ia'&&m.al===al.id&&/(quer[eé]s que (sume|agregue)|se podr[ií]a sumar|podr[ií]amos sumar|qued[oó] corto|sigue corto|es corto)/i.test(m.t||''));
@@ -1443,14 +1491,16 @@ CÓMO CONVERSAR: variá cómo empezás tus respuestas (no arranques siempre con 
     const largoDe=t=>t.split('[NOMBRE]').join(al.nombre).length, fuera=t=>t&&(largoDe(t)<MINIMO||largoDe(t)>LIMITE);
     let tx=al? leerTx(out) : '';
     if(fuera(tx)){
-      const n=largoDe(tx), pedir=n<MINIMO? `Está por debajo del mínimo de ${MINIMO}. Si con la información registrada podés desarrollarlo sin relleno, sin repetir y sin inventar, hacelo. Si no alcanza, dejá "texto" vacío y en "respuesta" pedile a la docente, con una o dos preguntas concretas, lo que falta.` : `Supera el máximo de ${LIMITE}. Acortalo conservando los aprendizajes centrales y los aspectos que requieren acompañamiento.`;
+      const n=largoDe(tx), pedir=n<MINIMO? `Está por debajo del mínimo de ${MINIMO}. Si con la información registrada podés desarrollarlo sin relleno, sin repetir y sin inventar, hacelo. Si no alcanza, dejá "texto" vacío y completá "borrador" siguiendo «CUANDO FALTA INFORMACIÓN».` : `Supera el máximo de ${LIMITE}. Acortalo conservando los aprendizajes centrales y los aspectos que requieren acompañamiento.`;
       out=await ST.sample.json(pr+`\n\nCONTROL DE EXTENSIÓN: esta versión que escribiste tiene ${n} caracteres:\n«${tx}»\n${pedir} Respondé con el mismo JSON, sin mencionarle este control a la docente.`,{cache:false,signal:C.ctl.signal});
       tx=leerTx(out);
     }
     const m={r:'ia',t:String(out?.respuesta||'').trim(), al:al?al.id:'', k};
-    if(fuera(tx)){ if(largoDe(tx)<MINIMO){ tx=''; m.t='Con lo que tengo registrado no llego a un informe de 1.000 caracteres sin repetir o inventar. ¿Me contás alguna situación concreta en la que viste estos aprendizajes y qué ayuda necesitó?'; } else { const c=tx.slice(0,LIMITE-60); tx=c.slice(0,c.lastIndexOf('. ')+1)||c; } }
+    let bor=al&&!(tx&&!fuera(tx))? leerBorrador(out) : null;
+    if(fuera(tx)){ if(largoDe(tx)<MINIMO){ bor=bor||{t:tx,sos:[],falta:[],preg:['¿Qué situaciones concretas recordás en las que se vieron estos aprendizajes?','¿Cómo lo hizo, y qué ayuda necesitó?']}; tx=''; m.t='Con lo que está registrado todavía no llego a un informe completo. Te muestro hasta dónde puedo llegar.'; } else { const c=tx.slice(0,LIMITE-60); tx=c.slice(0,c.lastIndexOf('. ')+1)||c; } }
+    if(bor&&!tx) m.bor=bor;
     if(tx&&tx!==base) m.txt=tx;
-    if(!m.t&&!m.txt) m.t='No me salió una respuesta. ¿Me lo pedís de otra forma?';
+    if(!m.t&&!m.txt&&!m.bor) m.t='No me salió una respuesta. ¿Me lo pedís de otra forma?';
     if(out?.recordar && recordar(out.recordar)) m.rec=String(out.recordar).trim().slice(0,240);
     C.msgs.push(m);
   }catch(err){ if(err?.code!=='cancelled') C.msgs.push({r:'ia',t:errIA(err).replace('No se pudo mejorar el texto.','No pude responder.'), al:al?al.id:''}); }
@@ -1481,7 +1531,7 @@ function areaPanel(key){
   const hola=`${PREF.nombre?'¡Hola, '+esc(PREF.nombre)+'! ':''}Esta es nuestra conversación de ${esc(AREA[a].corto||AREA[a].n)} para todo el grupo. Decime con quién vamos («vamos con ${esc(nombreCorto(s.alumnos[0]))}») y lo armamos juntas: contame lo que viste, pedime cambios o mi mirada pedagógica. Me acuerdo de lo que ya trabajamos con los demás para que cada informe sea distinto.`;
   let ult='';
   const msgs=C.msgs.map((m,i)=>{ const o=m.al&&s.alumnos.find(x=>x.id===m.al); const tag=o&&o.id!==ult? `<div class="chat-sep small muted">${esc(o.nombre)}</div>` : ''; if(o) ult=o.id; const ver=verDe(m);
-    return tag+(m.r==='u'? `<div class="msg u">${esc(m.t)}</div>` : `<div class="msg ia">${m.t?`<p>${esc(ver(m.t))}</p>`:''}${m.rec?`<p class="small" style="margin-top:6px;opacity:.85">📌 Lo guardé para tus próximos informes: «${esc(m.rec)}»</p>`:''}${m.txt?`<textarea class="prop propEd" data-chatedit="${i}" data-k="${esc(key)}" aria-label="Versión propuesta (podés editarla)">${esc(ver(m.txt))}</textarea><div class="small muted" style="margin-top:4px"><b>${ver(m.txt).length} caracteres</b> (mínimo 1.000, máximo 2.800). Podés editarla acá antes de usarla.</div><div class="row" style="margin-top:8px">${m.usado?`<span class="pill ok">En uso en el informe de ${esc(o?nombreCorto(o):'')}</span>`:`<button class="btn pri sm" data-act="chatUsar" data-k="${esc(key)}" data-i="${i}">Usar en el informe de ${esc(o?nombreCorto(o):'')}</button>`}</div>`:''}</div>`); }).join('');
+    return tag+(m.r==='u'? `<div class="msg u">${esc(m.t)}</div>` : `<div class="msg ia">${m.t?`<p>${esc(ver(m.t))}</p>`:''}${m.rec?`<p class="small" style="margin-top:6px;opacity:.85">📌 Lo guardé para tus próximos informes: «${esc(m.rec)}»</p>`:''}${m.bor?borradorHtml(m.bor,ver):''}${m.txt?`<textarea class="prop propEd" data-chatedit="${i}" data-k="${esc(key)}" aria-label="Versión propuesta (podés editarla)">${esc(ver(m.txt))}</textarea><div class="small muted" style="margin-top:4px"><b>${ver(m.txt).length} caracteres</b> (mínimo 1.000, máximo 2.800). Podés editarla acá antes de usarla.</div><div class="row" style="margin-top:8px">${m.usado?`<span class="pill ok">En uso en el informe de ${esc(o?nombreCorto(o):'')}</span>`:`<button class="btn pri sm" data-act="chatUsar" data-k="${esc(key)}" data-i="${i}">Usar en el informe de ${esc(o?nombreCorto(o):'')}</button>`}</div>`:''}</div>`); }).join('');
   return `<div class="chat" id="chatArea" role="region" aria-label="Conversación de ${esc(AREA[a].n)}">
     ${MEM.length?`<details class="chat-mem"><summary class="small">Lo que recuerdo de cómo te gusta trabajar (${MEM.length})</summary><ul>${MEM.map((x,i)=>`<li><span>${esc(x)}</span> <button type="button" class="btn ghost sm" data-act="memBorrar" data-i="${i}" aria-label="Olvidar: ${esc(x)}">Olvidar</button></li>`).join('')}</ul></details>`:''}
     <div class="row" style="justify-content:space-between;margin:-4px 0 0">${sel}${C.msgs.length?`<button type="button" class="btn ghost sm" data-act="chatNueva" data-k="${esc(key)}">Empezar conversación nueva</button>`:''}</div>
