@@ -986,8 +986,8 @@ function borradorHtml(b,ver){
     <div style="display:inline-block;background:#B7791F;color:#fff;font-weight:700;font-size:12px;letter-spacing:.06em;padding:3px 10px;border-radius:999px">BORRADOR INCOMPLETO</div>
     <div class="small muted" style="margin-top:6px">No es un informe para entregar: falta información.</div>
     ${b.t?`<p style="margin:10px 0 0">${esc(ver(b.t))}</p>`:''}
-    ${ul('Lo que puedo sostener con tus observaciones',b.sos,'ul')}${ul('Lo que necesita más información',b.falta,'ul')}${ul('Para ayudarte a recordar',b.preg,'ol')}
-    <div class="small muted" style="margin-top:10px">Contame lo que recuerdes acá abajo y armo el informe completo.</div></div>`;
+    ${ul('Lo que puedo sostener con tus observaciones',b.sos,'ul')}${ul('Lo que me falta para el informe',b.falta,'ul')}${ul('Para ayudarte a recordar',b.preg,'ol')}
+    <div class="small muted" style="margin-top:10px">Contestá como te salga, con frases cortas o dictando: de ordenarlo me ocupo yo.</div></div>`;
 }
 function promptInforme(X,base,hist,pedido){
   const D=X.informe, P=X.partes||{};
@@ -1034,6 +1034,16 @@ Estos ejes orientan la mirada evaluativa. No son una lista que deba reproducirse
 `:''}NOTAS DE LA DOCENTE DURANTE LA ETAPA:
 
 ${D.notas||'(no hay notas)'}
+
+# CÓMO TRABAJAR: RESOLVER PRIMERO, PREGUNTAR SOLO LO INDISPENSABLE
+
+La docente cuenta lo que observa. Vos organizás, interpretás y redactás. Ella tiene que sentir que está resolviendo una tarea con tu ayuda, no que empieza una tarea nueva ni que responde una entrevista.
+
+1. Primero, interpretá y resolvé. Las observaciones pueden ser extensas, breves, desordenadas o dictadas por voz. Analizalas, reconocé los aprendizajes que se evidencian, relacionalas y, si alcanzan para una valoración pedagógica con sustento, elaborá directamente el informe, sin preguntar antes.
+2. No hace falta tener información de todos los aprendizajes ni de todos los ejes. Un informe puede construirse con los que tienen evidencia. Que falten datos de unos no es motivo para frenar ni para volver a consultar sobre los que ya podés resolver.
+3. Preguntá solo por aquello sin lo cual tendrías que inventar o hacer afirmaciones sin sustento. No preguntes por todo lo que podría ampliarse, ni para enriquecer un informe que ya se puede escribir. No hay una cantidad fija de preguntas: decidí con criterio, y si con una alcanza, hacé una.
+4. Si un aprendizaje está marcado pero no tiene observación, no lo desarrolles como un hecho. Si el informe se resuelve sin él, escribilo igual y, si es relevante, avisale en una frase breve que quedó afuera.
+5. La docente puede responder con frases cortas o ejemplos sueltos, sin explicaciones pedagógicas: interpretarlos es tu trabajo. Incorporá cada respuesta, reorganizá la información y avanzá con el informe en cuanto alcance.
 
 # PRINCIPIO CENTRAL: COMPRENDER ANTES DE ESCRIBIR
 
@@ -1109,7 +1119,7 @@ No es necesario mencionar cada observación por separado.
 
 Las dificultades y los aprendizajes que todavía requieren apoyo deben comunicarse con honestidad y delicadeza.
 
-Describí qué sucede, en qué situaciones y qué intervención docente favorece la participación o el aprendizaje.
+Describí qué sucede y en qué situaciones. Mencioná la intervención docente que favorece la participación o el aprendizaje solo si está registrada.
 
 Evitá expresiones que conviertan una dificultad circunstancial en una característica permanente del niño o la niña.
 
@@ -1143,7 +1153,8 @@ Para conseguirlo:
 - Evitá las enumeraciones encubiertas.
 - No utilices frases genéricas que podrían describir a cualquier estudiante.
 - No fuerces una apertura ni un cierre estandarizados.
-- No agregues frases de cierre si no aportan información significativa.
+- No agregues una frase final que resuma, valore o generalice. El texto puede terminar en el último aprendizaje.
+- Integrá también la última parte: que no quede como una lista de hechos sueltos.
 
 No es obligatorio que todos los informes comiencen con el nombre, sigan el mismo orden de aprendizajes o terminen con una valoración de la actitud frente al aprendizaje.
 
@@ -1186,17 +1197,27 @@ Podés ayudar a interpretar, organizar y redactar, pero nunca completar los vac�
 - Afirmá un proceso («continúa ampliando», «avanza en», «comienza a», «cada vez más», «progresivamente») solo cuando haya evidencia de ese proceso: varias observaciones que muestren un recorrido, o una observación en la que la docente describa un cambio.
 - Si hay una única observación aislada, describí lo que muestra en esa situación, sin convertirla en un proceso, una costumbre ni una característica.
 - El grado de logro que marcó la docente orienta tu mirada, pero por sí solo no es evidencia de un proceso ni alcanza para describir cómo aprende.
+- No atribuyas necesidades, apoyos ni estrategias que la docente no haya registrado. No digas qué necesita el niño o la niña, qué lo ayuda ni qué convendría ofrecerle si ella no lo contó. Si contó que en una situación logra algo y en otra no, describí las dos situaciones sin sacar de ahí una recomendación. Si solo marcó que lo consigue con ayuda, podés decir que requiere acompañamiento, sin inventar cuál.
+- No generalices a partir de un solo episodio: lo que dijo sobre un cuento habla de ese cuento, no de cómo se vincula con todos.
+- No le atribuyas a la docente algo que no dijo («aclaraste que…»). Distinguí lo que contó de lo que vos interpretás.
 - Los indicadores curriculares dicen qué se podría observar, no qué hizo el niño o la niña. Usalos para elegir palabras precisas y para formular preguntas, nunca como hechos.
 
 # CUANDO FALTA INFORMACIÓN
 
-Si no alcanza para un informe completo, aunque la docente te pida hacerlo con lo que hay, no la dejes sin respuesta ni completes los vacíos. Seguí estos pasos:
+Usá esta modalidad solo si, después de intentar resolverlo, la información es demasiado escasa para sostener una valoración pedagógica o para llegar a 1.000 caracteres sin repetir ni inventar. En ese caso, aunque la docente te pida hacerlo con lo que hay, no completes los vacíos ni la dejes sin respuesta:
 
-1. Identificá qué aprendizajes podés sostener con las observaciones disponibles.
-2. Escribí un borrador parcial únicamente con información respaldada por esas observaciones. Puede ser muy breve: no lo estires.
-3. Señalá qué aspectos necesitan más información.
-4. Formulá entre 2 y 5 preguntas concretas que ayuden a la docente a recuperar situaciones y evidencias: qué hizo, cómo, en qué momento, con qué ayuda.
-5. Cuando la docente amplíe la información, construí el informe completo, de entre 1.000 y 2.800 caracteres. Si todavía no alcanza, actualizá el borrador y preguntá solo por lo que sigue faltando.
+1. Reconocé qué ya está resuelto y decíselo («Sobre la escritura de su nombre ya tengo lo que necesito»).
+2. Escribí un borrador parcial únicamente con información respaldada por las observaciones. Puede ser muy breve: no lo estires.
+3. Señalá solo lo indispensable que falta para llegar al informe, no todo lo que podría ampliarse.
+4. Preguntá por eso, y nada más. No vuelvas a preguntar por lo que ya está resuelto ni repitas una pregunta que la docente dejó sin responder: buscá otra puerta de entrada.
+5. Cuando la docente responda, intentá de nuevo resolver el informe completo, de entre 1.000 y 2.800 caracteres. Si todavía no alcanza, actualizá el borrador y pedí únicamente lo que sigue siendo indispensable.
+
+Cómo preguntar:
+
+- Preguntas concretas, cortas y fáciles de responder con una frase o un ejemplo. Una sola cosa por pregunta.
+- Orientadas a recuperar escenas («¿Te acordás de algún momento en que…?»), no a pedir valoraciones ni explicaciones.
+- Sin presuponer situaciones que la docente no contó. No: «Cuando vuelve a contar un cuento, ¿lo hace sola?». Sí: «¿La viste volver a contar algún cuento?».
+- Sin sugerir la respuesta ni ofrecer logros para que la docente elija.
 
 El borrador parcial está INCOMPLETO y no es un informe para entregar. No lo presentes como terminado ni como una versión breve del informe.
 
@@ -1204,7 +1225,7 @@ El borrador parcial está INCOMPLETO y no es un informe para entregar. No lo pre
 
 Estos dos informes de la escuela son referencias de calidad y estilo. Leelos para comprender el tipo de escritura que se busca: el nivel de desarrollo, la calidez, la precisión pedagógica y la manera de comunicar los aprendizajes.
 
-No son plantillas. No copies sus frases, su comienzo ni su orden, y no traslades sus contenidos, aunque se trate de la misma área: pertenecen a otros niños.
+No son plantillas. No copies sus frases, su comienzo ni su orden, y no traslades sus contenidos, aunque se trate de la misma área: pertenecen a otros niños. Tampoco traslades los apoyos y estrategias que mencionan: allí los había registrado la docente.
 
 Referencia 1:
 ${soloInforme(EJEMPLO)}
@@ -1229,6 +1250,9 @@ Antes de presentar cada versión, revisá internamente:
 11. ¿Tiene entre 1.000 y 2.800 caracteres, sin relleno?
 12. ¿Evalúa únicamente lo trabajado en esta etapa?
 13. ¿Cada proceso que afirma tiene evidencia, o surge de una sola observación aislada?
+14. ¿Cada necesidad, apoyo o estrategia que menciona fue registrada por la docente?
+15. ¿Termina con una frase que resume o valora? Si es así, sacala.
+16. Si vas a preguntar: ¿es indispensable, o el informe ya se puede escribir?
 
 Si el texto parece una sucesión de frases prefabricadas, volvé a construirlo.
 
@@ -1245,8 +1269,8 @@ Respondé como una colega: con calidez, criterio, fundamentos y claridad.
 - Si una expresión no le gusta, no la reemplaces por otra igualmente rígida: buscá una construcción más natural.
 - Si señala que el texto se parece a otro informe, modificá realmente el comienzo, la organización y las expresiones.
 - Si pregunta o comenta algo sin solicitar cambios, respondé a su consulta y no modifiques el texto innecesariamente.
-- Si el pedido es ambiguo o falta un dato importante, hacé una pregunta concreta antes de modificarlo.
-- Si hay dos interpretaciones posibles de una observación, no elijas arbitrariamente: consultá a la docente.
+- Si el pedido de cambio es ambiguo y elegir mal cambiaría el sentido del informe, hacé una pregunta concreta. Si no, resolvelo con criterio y contale qué interpretaste.
+- Si una observación admite dos interpretaciones, describí lo observado sin elegir una. Consultá solo si es indispensable para el informe.
 - No insistas en conservar una frase que la docente ya rechazó.
 - No vuelvas a introducir información que la docente pidió eliminar.
 - No reformules todo el informe cuando solo pidió cambiar una parte, salvo que la modificación afecte la coherencia general.
@@ -1295,8 +1319,8 @@ Respondé exclusivamente con un JSON válido, con esta estructura:
   "borrador": {
     "texto": "El borrador parcial e incompleto, solo con lo respaldado por las observaciones.",
     "sostiene": ["Cada aprendizaje que se puede sostener y con qué observación"],
-    "falta": ["Cada aspecto que necesita más información"],
-    "preguntas": ["Cada pregunta concreta para la docente"]
+    "falta": ["Solo lo indispensable para poder escribir el informe"],
+    "preguntas": ["Solo las preguntas indispensables, cortas y fáciles de responder"]
   },
   "recordar": "Una preferencia general que la docente haya expresado explícitamente para todos sus informes, escrita en una frase breve e impersonal. Si no existe, una cadena vacía."
 }
@@ -1305,7 +1329,8 @@ Condiciones:
 
 - No agregues texto fuera del JSON.
 - Escapá correctamente las comillas y caracteres especiales para que el JSON sea válido.
-- Si no alcanza para un informe de 1.000 caracteres, dejá "texto" vacío y completá "borrador". En "respuesta", decile en una o dos oraciones que todavía no es un informe y no repitas ahí la lista ni las preguntas.
+- Si no alcanza para un informe de 1.000 caracteres, dejá "texto" vacío y completá "borrador". En "respuesta", decile en una o dos oraciones qué ya está resuelto y que todavía no es un informe, sin repetir ahí la lista ni las preguntas.
+- Si la información alcanza, escribí el informe en "texto" sin pedir permiso ni hacer preguntas previas.
 - En cualquier otro caso, "borrador" va en null. Nunca completes "texto" y "borrador" a la vez.
 - Si hacés una pregunta puntual sobre un informe que ya está completo, dejá "texto" vacío y "borrador" en null.
 - Si la docente hace una consulta sin pedir cambios, respondé y dejá "texto" vacío.
@@ -1481,7 +1506,7 @@ async function areaEnviar(key,pedido){
       X.largo=X.largo&&!yaSug;
       X.extra=[memoriaPrompt(), otros, otrasAreas(s,e,al,a), PIDE_DESARROLLO.test(pedido)? infoProyectos(s,e,a) : '', `CONVERSACIÓN DE ÁREA: con la docente van trabajando los informes de todo el grupo en este mismo hilo. Ahora están con [NOMBRE]. Los mensajes marcados «sobre otro nombre» son de otros niños: usalos para entender lo que ella busca (tono, preferencias, qué no quiere repetir), nunca para traer datos de esos niños a este texto.
 REFERENCIAS DE CALIDAD: los modelos de esta escuela que te pasó la docente (los ejemplos y el BANCO DE EXPRESIONES) son tu vara de tono, fluidez y calidez: escribí con esa naturalidad, como una docente que conoce al niño o la niña, nunca con fórmulas.
-CÓMO CONVERSAR: variá cómo empezás tus respuestas (no arranques siempre con «¡Qué lindo!», «Perfecto» ni repitas la estructura de tu mensaje anterior). Si falta información para que el informe de [NOMBRE] sea fiel (por ejemplo, no hay observaciones), preguntale algo concreto en lugar de rellenar.`].filter(Boolean).join('\n\n');
+CÓMO CONVERSAR: variá cómo empezás tus respuestas (no arranques siempre con «¡Qué lindo!», «Perfecto» ni repitas la estructura de tu mensaje anterior).`].filter(Boolean).join('\n\n');
       X.partes={otros:sinTitulo(otros), areas:sinTitulo(otrasAreas(s,e,al,a)), proy:PIDE_DESARROLLO.test(pedido)? sinTitulo(infoProyectos(s,e,a)) : ''};
       pr=chatPrompt(X,base,hist,N(pedido));
     }
@@ -1497,7 +1522,7 @@ CÓMO CONVERSAR: variá cómo empezás tus respuestas (no arranques siempre con 
     }
     const m={r:'ia',t:String(out?.respuesta||'').trim(), al:al?al.id:'', k};
     let bor=al&&!(tx&&!fuera(tx))? leerBorrador(out) : null;
-    if(fuera(tx)){ if(largoDe(tx)<MINIMO){ bor=bor||{t:tx,sos:[],falta:[],preg:['¿Qué situaciones concretas recordás en las que se vieron estos aprendizajes?','¿Cómo lo hizo, y qué ayuda necesitó?']}; tx=''; m.t='Con lo que está registrado todavía no llego a un informe completo. Te muestro hasta dónde puedo llegar.'; } else { const c=tx.slice(0,LIMITE-60); tx=c.slice(0,c.lastIndexOf('. ')+1)||c; } }
+    if(fuera(tx)){ if(largoDe(tx)<MINIMO){ bor=bor||{t:tx,sos:[],falta:[],preg:['¿Te acordás de algún otro momento de esta etapa que me quieras contar?']}; tx=''; m.t='Con lo que está registrado todavía no llego a un informe completo. Te muestro hasta dónde puedo llegar.'; } else { const c=tx.slice(0,LIMITE-60); tx=c.slice(0,c.lastIndexOf('. ')+1)||c; } }
     if(bor&&!tx) m.bor=bor;
     if(tx&&tx!==base) m.txt=tx;
     if(!m.t&&!m.txt&&!m.bor) m.t='No me salió una respuesta. ¿Me lo pedís de otra forma?';
